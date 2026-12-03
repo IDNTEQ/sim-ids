@@ -1,0 +1,72 @@
+{
+  "name": "sim-ids",
+  "version": "0.1.0",
+  "description": "Parse, validate and build SIM and mobile identifiers: ICCID, IMSI, EID, IMEI/IMEISV, MSISDN, eSIM activation codes, and the swapped-nibble BCD stored on the SIM. No dependencies.",
+  "keywords": [
+    "sim",
+    "esim",
+    "euicc",
+    "uicc",
+    "iccid",
+    "imsi",
+    "eid",
+    "imei",
+    "imeisv",
+    "msisdn",
+    "e164",
+    "e212",
+    "e118",
+    "mcc",
+    "mnc",
+    "luhn",
+    "bcd",
+    "sgp22",
+    "activation-code",
+    "telecom",
+    "3gpp",
+    "gsm"
+  ],
+  "homepage": "https://simprobe.com/tools/iccid-parser/",
+  "bugs": {
+    "url": "https://github.com/IDNTEQ/sim-ids/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IDNTEQ/sim-ids.git"
+  },
+  "license": "MIT",
+  "author": "IDNTEQ",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./numbering": {
+      "types": "./dist/tables.d.ts",
+      "default": "./dist/tables.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "size": "node scripts/size.mjs",
+    "prepublishOnly": "pnpm run build && pnpm run typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
