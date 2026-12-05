@@ -16,7 +16,7 @@ Parse, validate and build SIM and mobile identifiers. TypeScript, no dependencie
 
 Parsers do not throw on a wrong check digit or an odd length: they return the fields with `warnings` and `notes`. They throw only on input that cannot be read (letters in a digit string, broken BCD).
 
-Size: the whole `sim-ids` entry is about 7 kB minified and gzipped. Importing a single parser costs 1 to 2 kB.
+Size: the whole package is about 7 kB minified and gzipped. Importing a single parser costs 1 to 2 kB.
 
 ## Install
 
@@ -144,13 +144,13 @@ IMEIs are not detected: a 15-digit IMEI and a 15-digit IMSI look the same.
 
 ## Numbering data: countries and operators
 
-sim-ids ships no country or operator tables. Three things need one:
+The package ships no country or operator tables. You need one for:
 
 - the country code of an ICCID or MSISDN, because E.164 country codes are 1 to 3 digits long and where one ends cannot be computed;
 - the country and operator of an IMSI;
 - which MNC length an MCC uses.
 
-The official lists (ITU-T E.164 and E.212) are published under terms that need the ITU's permission for redistribution, and they change every few weeks, so bring your own. `createNumberingData` from the `sim-ids/numbering` subpath builds the lookups from plain tables; pass the result as `{ data }`:
+The official lists (ITU-T E.164 and E.212) are published under terms that need the ITU's permission for redistribution, and they change every few weeks, so bring your own. `createNumberingData` from `@idnteq/sim-ids/numbering` builds the lookups from plain tables; pass the result as `{ data }`:
 
 ```js
 import { parseImsi, parseIccid, parseMsisdn } from '@idnteq/sim-ids';
@@ -179,8 +179,8 @@ Or implement the `NumberingData` interface over a store you already have. Withou
 
 | Import | Contents |
 |---|---|
-| `sim-ids` | every parser, validator and builder above, the `NumberingData` interface |
-| `sim-ids/numbering` | `createNumberingData` |
+| `@idnteq/sim-ids` | every parser, validator and builder above, the `NumberingData` interface |
+| `@idnteq/sim-ids/numbering` | `createNumberingData` |
 
 The package is ESM only, marked `"sideEffects": false`, so bundlers drop what you do not import.
 
@@ -198,7 +198,7 @@ The tests use the specifications' own examples where they have one, and cite the
 
 ## Online tools
 
-The same parsers run the free SIM tools at simprobe.com, in the browser: [ICCID parser](https://simprobe.com/tools/iccid-parser/), [IMSI parser](https://simprobe.com/tools/imsi-parser/), [EID parser](https://simprobe.com/tools/eid-parser/) and [activation code decoder](https://simprobe.com/tools/activation-code-decoder/).
+The free SIM tools at simprobe.com use the same code and run in the browser: [ICCID parser](https://simprobe.com/tools/iccid-parser/), [IMSI parser](https://simprobe.com/tools/imsi-parser/), [EID parser](https://simprobe.com/tools/eid-parser/) and [activation code decoder](https://simprobe.com/tools/activation-code-decoder/).
 
 ## Licence
 
