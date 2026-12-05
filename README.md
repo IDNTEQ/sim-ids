@@ -1,6 +1,6 @@
 # sim-ids
 
-Parse, validate and build SIM and mobile identifiers. TypeScript, no dependencies, ESM with type definitions, for Node 18+ and browsers.
+Parse, validate and build SIM and mobile identifiers. TypeScript, no dependencies, ESM with type definitions, for Node 20+ and browsers.
 
 | Identifier | Parse | Validate | Build |
 |---|---|---|---|
