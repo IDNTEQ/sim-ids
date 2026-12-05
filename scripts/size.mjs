@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 
 const cases = [
   ["sim-ids (whole entry)", 'export * from "./dist/index.js";'],
-  ["sim-ids/numbering (whole entry)", 'export * from "./dist/tables.js";'],
+  ["@idnteq/sim-ids/numbering (whole entry)", 'export * from "./dist/tables.js";'],
   ["{ parseIccid }", 'export { parseIccid } from "./dist/index.js";'],
   ["{ parseImsi, decodeEfImsi, encodeEfImsi }", 'export { parseImsi, decodeEfImsi, encodeEfImsi } from "./dist/index.js";'],
   ["{ parseEid }", 'export { parseEid } from "./dist/index.js";'],

@@ -1,7 +1,7 @@
 /**
  * Every ```js example in README.md runs here. A line `expr; // => value` (or a
  * `// => value` line right after `expr;`) asserts that expr deep-equals value.
- * Imports from 'sim-ids' and 'sim-ids/numbering' are bound to the sources.
+ * Imports from '@idnteq/sim-ids' and '@idnteq/sim-ids/numbering' are bound to the sources.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -17,9 +17,9 @@ function toRunnable(block: string): { body: string; checks: number } {
   let lastCode = -1;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const imp = line.match(/^import \{([^}]+)\} from '(sim-ids(?:\/numbering)?)';$/);
+    const imp = line.match(/^import \{([^}]+)\} from '(@idnteq\/sim-ids(?:\/numbering)?)';$/);
     if (imp) {
-      lines[i] = `const {${imp[1]}} = ${imp[2] === "sim-ids" ? "__core" : "__numbering"};`;
+      lines[i] = `const {${imp[1]}} = ${imp[2] === "@idnteq/sim-ids" ? "__core" : "__numbering"};`;
       continue;
     }
     const inline = line.match(/^(.+?);\s*\/\/ => (.+)$/);

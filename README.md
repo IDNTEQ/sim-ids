@@ -1,4 +1,4 @@
-# sim-ids
+# @idnteq/sim-ids
 
 Parse, validate and build SIM and mobile identifiers. TypeScript, no dependencies, ESM with type definitions, for Node 20+ and browsers.
 
@@ -20,14 +20,14 @@ Size: the whole `sim-ids` entry is about 7 kB minified and gzipped. Importing a 
 
 ## Install
 
-    npm install sim-ids
+    npm install @idnteq/sim-ids
 
 ## Usage
 
 ### ICCID
 
 ```js
-import { parseIccid, isValidIccid, iccidToEfBcd, efBcdToIccid, generateIccid } from 'sim-ids';
+import { parseIccid, isValidIccid, iccidToEfBcd, efBcdToIccid, generateIccid } from '@idnteq/sim-ids';
 
 isValidIccid('8955010012832773428'); // => true
 
@@ -53,7 +53,7 @@ generateIccid({ prefix: '8955', length: 19, fill: '01001283277342' }).iccid; // 
 The MNC length (2 or 3 digits) depends on the MCC and cannot be read from the IMSI alone, so `parseImsi` returns both splits. Pass the length when you know it (byte 4 of EF_AD on the card), or pass numbering data (below) to have the likely split marked.
 
 ```js
-import { parseImsi, encodeEfImsi, decodeEfImsi } from 'sim-ids';
+import { parseImsi, encodeEfImsi, decodeEfImsi } from '@idnteq/sim-ids';
 
 parseImsi('310150123456789').interpretations.map((i) => i.mnc); // => ['15', '150']
 
@@ -71,7 +71,7 @@ decodeEfImsi('08 39 01 51 10 32 54 76 98').parity; // => 'odd'
 ### EID
 
 ```js
-import { parseEid, isValidEid, eidCheckDigits } from 'sim-ids';
+import { parseEid, isValidEid, eidCheckDigits } from '@idnteq/sim-ids';
 
 isValidEid('89049032123451234512345678901235'); // => true
 eidCheckDigits('890490321234512345123456789012'); // => '35'
@@ -82,7 +82,7 @@ parseEid('89049032123451234512345678901235').segments;
 ### IMEI and IMEISV
 
 ```js
-import { parseImei, isValidImei, buildImei } from 'sim-ids';
+import { parseImei, isValidImei, buildImei } from '@idnteq/sim-ids';
 
 // The worked example in 3GPP TS 23.003 Annex B: TAC 26053179, SNR 311383, check digit 7.
 buildImei('26053179', '311383'); // => '260531793113837'
@@ -97,7 +97,7 @@ imeisv.imei; // => '260531793113837'
 ### MSISDN
 
 ```js
-import { parseMsisdn, isValidMsisdn } from 'sim-ids';
+import { parseMsisdn, isValidMsisdn } from '@idnteq/sim-ids';
 
 isValidMsisdn('+1 (202) 555-0123'); // => true
 isValidMsisdn('07700 900123'); // => false
@@ -107,7 +107,7 @@ parseMsisdn('+44 7700 900123').e164; // => '+447700900123'
 ### eSIM activation code
 
 ```js
-import { parseActivationCode, buildActivationCode } from 'sim-ids';
+import { parseActivationCode, buildActivationCode } from '@idnteq/sim-ids';
 
 const ac = parseActivationCode('LPA:1$SMDP.GSMA.COM$04386-AGYFT-A74Y8-3F815$$1');
 ac.smdpAddress; // => 'SMDP.GSMA.COM'
@@ -121,7 +121,7 @@ buildActivationCode({ smdpAddress: 'smdp.example.com', matchingId: '04386-AGYFT-
 ### Swapped-nibble BCD
 
 ```js
-import { nibbleSwap, digitsToBcdSwap, bcdSwapToDigits } from 'sim-ids';
+import { nibbleSwap, digitsToBcdSwap, bcdSwapToDigits } from '@idnteq/sim-ids';
 
 nibbleSwap('1234'); // => '2143'
 digitsToBcdSwap('8955010012832773428'); // => '985510002138723724F8'
@@ -132,7 +132,7 @@ bcdSwapToDigits('2143FFFF'); // => '1234'
 ### Detect
 
 ```js
-import { detectIdentifier } from 'sim-ids';
+import { detectIdentifier } from '@idnteq/sim-ids';
 
 detectIdentifier('8904 9032 1234 5123 4512 3456 7890 1235').kind; // => 'eid'
 detectIdentifier('98 10 14 30 12 11 81 15 70 02').kind; // => 'iccid'
@@ -153,8 +153,8 @@ sim-ids ships no country or operator tables. Three things need one:
 The official lists (ITU-T E.164 and E.212) are published under terms that need the ITU's permission for redistribution, and they change every few weeks, so bring your own. `createNumberingData` from the `sim-ids/numbering` subpath builds the lookups from plain tables; pass the result as `{ data }`:
 
 ```js
-import { parseImsi, parseIccid, parseMsisdn } from 'sim-ids';
-import { createNumberingData } from 'sim-ids/numbering';
+import { parseImsi, parseIccid, parseMsisdn } from '@idnteq/sim-ids';
+import { createNumberingData } from '@idnteq/sim-ids/numbering';
 
 const data = createNumberingData({
   asOf: '2026-12-01',

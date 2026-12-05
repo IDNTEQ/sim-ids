@@ -1,5 +1,5 @@
 {
-  "name": "sim-ids",
+  "name": "@idnteq/sim-ids",
   "version": "0.1.0",
   "description": "Parse, validate and build SIM and mobile identifiers: ICCID, IMSI, EID, IMEI/IMEISV, MSISDN, eSIM activation codes, and the swapped-nibble BCD stored on the SIM. No dependencies.",
   "keywords": [
